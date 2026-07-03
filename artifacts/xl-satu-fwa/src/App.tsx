@@ -269,6 +269,173 @@ function PacketCards() {
   );
 }
 
+/* ── Keunggulan Accordion ── */
+const KEUNGGULAN = [
+  {
+    icon: <WifiOff className="w-5 h-5" />,
+    title: "Tanpa Instalasi Kabel",
+    desc: "Instalasi praktis dan rapi — tidak perlu bobok dinding atau tarik kabel panjang. Perangkat langsung terpasang di luar ruangan dan siap digunakan dalam hitungan jam.",
+  },
+  {
+    icon: <Zap className="w-5 h-5" />,
+    title: "Kecepatan hingga 100 Mbps",
+    desc: "Nikmati internet cepat hingga 100 Mbps untuk semua aktivitas digital Anda: streaming film HD, download file besar, hingga backup cloud berjalan mulus.",
+  },
+  {
+    icon: <MonitorSmartphone className="w-5 h-5" />,
+    title: "Stabil untuk Streaming & WFH",
+    desc: "Koneksi stabil untuk streaming 4K, gaming online, dan video conference — meeting Zoom, Google Meet, hingga MS Teams berjalan tanpa putus dan lag.",
+  },
+  {
+    icon: <Users className="w-5 h-5" />,
+    title: "Cocok untuk Semua Kebutuhan",
+    desc: "Ideal untuk rumah, kantor, kos-kosan, hingga UMKM dan usaha kecil. Satu perangkat bisa digunakan oleh banyak pengguna sekaligus tanpa gangguan.",
+  },
+  {
+    icon: <BadgeDollarSign className="w-5 h-5" />,
+    title: "Harga Hemat & Fleksibel",
+    desc: "Paket terjangkau mulai Rp 180.375/bulan dengan opsi perpanjangan 4 bulan sekaligus. Tidak ada biaya instalasi tambahan — gratis pasang untuk pelanggan baru.",
+  },
+  {
+    icon: <Signal className="w-5 h-5" />,
+    title: "Jaringan 5G Ultra XL",
+    desc: "Didukung jaringan 5G Ultra Cepat XL Satu yang luas dan terus berkembang di seluruh Indonesia. Sinyal kuat, andal, dan dirancang khusus untuk kebutuhan rumah dan bisnis.",
+  },
+];
+
+function KeunggulanAccordion() {
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
+  const toggle = (i: number) => setOpenIdx((prev) => (prev === i ? null : i));
+
+  return (
+    <div className="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+      {KEUNGGULAN.map(({ icon, title, desc }, i) => {
+        const isOpen = openIdx === i;
+        return (
+          <div key={title} className="bg-white">
+            <button
+              type="button"
+              onClick={() => toggle(i)}
+              className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-slate-50 transition-colors duration-150 focus:outline-none group"
+              data-testid={`toggle-keunggulan-${i}`}
+              aria-expanded={isOpen}
+            >
+              <div className="flex items-center gap-4">
+                <div
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-200 ${
+                    isOpen
+                      ? "bg-[#0057b8] text-white"
+                      : "bg-blue-50 text-[#0057b8] group-hover:bg-blue-100"
+                  }`}
+                >
+                  {icon}
+                </div>
+                <span className={`font-bold text-base transition-colors duration-150 ${isOpen ? "text-[#0057b8]" : "text-[#1a2a3a]"}`}>
+                  {title}
+                </span>
+              </div>
+              <ChevronDown
+                className={`w-5 h-5 shrink-0 text-slate-400 transition-transform duration-300 ${isOpen ? "rotate-180 text-[#0057b8]" : ""}`}
+              />
+            </button>
+
+            <div
+              className="overflow-hidden transition-all duration-400 ease-in-out"
+              style={{ maxHeight: isOpen ? "160px" : "0px" }}
+            >
+              <p className="px-6 pb-5 pl-20 text-sm text-slate-500 leading-relaxed">
+                {desc}
+              </p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ── Syarat & Ketentuan Accordion ── */
+const SNK_ITEMS = [
+  {
+    title: "Cakupan Pembayaran Awal",
+    body: "Pembayaran awal sebesar <strong>Rp 721.500</strong> mencakup bulan ke-1 hingga bulan ke-4 untuk paket FWA Smart 50 Mbps.",
+  },
+  {
+    title: "Tagihan Mulai Bulan ke-5",
+    body: "Mulai bulan ke-5, tagihan kembali ke pembayaran bulanan reguler sebesar <strong>Rp 222.000/bulan</strong> (sudah termasuk PPN 11%) untuk paket 50 Mbps.",
+  },
+  {
+    title: "Opsi Perpanjangan Paket",
+    body: "Paket ini dapat diperpanjang dengan metode bayar <strong>4 bulan sekaligus</strong> untuk mendapatkan efisiensi biaya yang lebih baik dan menghindari tagihan bulanan.",
+  },
+  {
+    title: "Ketentuan Pelanggan Baru",
+    body: "Promo berlaku untuk <strong>pelanggan baru</strong> XL Satu FWA di area yang tercakup jaringan XL. Hubungi kami untuk cek ketersediaan di lokasi Anda.",
+  },
+];
+
+function SNKAccordion() {
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
+  const toggle = (i: number) => setOpenIdx((prev) => (prev === i ? null : i));
+
+  return (
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      {/* Header */}
+      <div className="border-b border-slate-100 px-6 py-5 flex items-center gap-3 bg-slate-50">
+        <ShieldCheck className="w-5 h-5 text-[#0057b8] shrink-0" />
+        <h2 className="font-bold text-[#1a2a3a] text-lg">Syarat &amp; Ketentuan Promo</h2>
+        <span className="ml-auto text-xs text-slate-400 font-medium">Klik untuk detail</span>
+      </div>
+
+      {/* Accordion items */}
+      <div className="divide-y divide-slate-100">
+        {SNK_ITEMS.map(({ title, body }, i) => {
+          const isOpen = openIdx === i;
+          return (
+            <div key={title}>
+              <button
+                type="button"
+                onClick={() => toggle(i)}
+                className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-slate-50 transition-colors duration-150 focus:outline-none"
+                data-testid={`toggle-snk-${i}`}
+                aria-expanded={isOpen}
+              >
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`w-6 h-6 rounded-full text-xs font-black flex items-center justify-center shrink-0 transition-colors duration-200 ${
+                      isOpen
+                        ? "bg-[#0057b8] text-white"
+                        : "bg-blue-50 border border-blue-200 text-[#0057b8]"
+                    }`}
+                  >
+                    {i + 1}
+                  </span>
+                  <span className={`font-semibold text-sm transition-colors duration-150 ${isOpen ? "text-[#0057b8]" : "text-[#1a2a3a]"}`}>
+                    {title}
+                  </span>
+                </div>
+                <ChevronDown
+                  className={`w-4 h-4 shrink-0 text-slate-400 transition-transform duration-300 ${isOpen ? "rotate-180 text-[#0057b8]" : ""}`}
+                />
+              </button>
+
+              <div
+                className="overflow-hidden transition-all duration-400 ease-in-out"
+                style={{ maxHeight: isOpen ? "120px" : "0px" }}
+              >
+                <p
+                  className="px-6 pb-4 pl-[3.75rem] text-sm text-slate-500 leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: body }}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function LandingPage() {
   return (
     <div className="min-h-screen w-full bg-[#f5f6f8] text-[#1a2a3a] font-sans">
@@ -398,90 +565,23 @@ function LandingPage() {
 
       {/* ── Keunggulan ── */}
       <section className="bg-white border-y border-slate-200 py-16">
-        <div className="max-w-6xl mx-auto px-5 space-y-10">
+        <div className="max-w-6xl mx-auto px-5 space-y-8">
           <div className="text-center space-y-3">
             <span className="inline-block bg-blue-100 text-[#0057b8] text-xs font-bold uppercase tracking-widest rounded-full px-3 py-1">
               Keunggulan
             </span>
             <h2 className="text-3xl md:text-4xl font-black text-[#1a2a3a]">Keuntungan XL Satu FWA 5G</h2>
             <p className="text-slate-500 max-w-lg mx-auto text-base">
-              Semua yang Anda butuhkan untuk internet rumah yang andal, tanpa kerumitan kabel.
+              Klik setiap poin untuk melihat penjelasan lengkapnya.
             </p>
           </div>
-
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
-            {[
-              {
-                icon: <WifiOff className="w-7 h-7" />,
-                title: "Tanpa Instalasi Kabel",
-                desc: "Instalasi praktis dan rapi. Tidak perlu bobok dinding atau tarik kabel panjang.",
-              },
-              {
-                icon: <Zap className="w-7 h-7" />,
-                title: "Kecepatan hingga 100 Mbps",
-                desc: "Nikmati internet cepat hingga 100 Mbps untuk semua aktivitas digital Anda.",
-              },
-              {
-                icon: <MonitorSmartphone className="w-7 h-7" />,
-                title: "Stabil untuk Streaming & WFH",
-                desc: "Stabil untuk streaming 4K, gaming online, dan video conference tanpa gangguan.",
-              },
-              {
-                icon: <Users className="w-7 h-7" />,
-                title: "Cocok untuk Semua Kebutuhan",
-                desc: "Ideal untuk rumah, kantor, kos-kosan, hingga UMKM dan usaha kecil.",
-              },
-              {
-                icon: <BadgeDollarSign className="w-7 h-7" />,
-                title: "Harga Hemat & Fleksibel",
-                desc: "Paket terjangkau dengan opsi perpanjangan 4 bulan sekaligus yang lebih hemat.",
-              },
-              {
-                icon: <Signal className="w-7 h-7" />,
-                title: "Jaringan 5G Ultra XL",
-                desc: "Didukung jaringan 5G Ultra Cepat XL Satu yang luas dan terus berkembang.",
-              },
-            ].map(({ icon, title, desc }) => (
-              <div
-                key={title}
-                className="group bg-[#f5f6f8] hover:bg-white border border-transparent hover:border-blue-100 hover:shadow-md rounded-2xl p-6 transition-all duration-200"
-              >
-                <div className="w-12 h-12 rounded-xl bg-blue-100 text-[#0057b8] flex items-center justify-center mb-4 group-hover:bg-[#0057b8] group-hover:text-white transition-colors duration-200">
-                  {icon}
-                </div>
-                <h3 className="font-bold text-[#1a2a3a] text-base mb-2">{title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed">{desc}</p>
-              </div>
-            ))}
-          </div>
+          <KeunggulanAccordion />
         </div>
       </section>
 
       {/* ── Syarat & Ketentuan ── */}
       <section className="max-w-6xl mx-auto px-5 py-14">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="border-b border-slate-100 px-6 py-5 flex items-center gap-3">
-            <ShieldCheck className="w-5 h-5 text-[#0057b8]" />
-            <h2 className="font-bold text-[#1a2a3a] text-lg">Syarat & Ketentuan Promo</h2>
-          </div>
-          <div className="px-6 py-6">
-            <ul className="space-y-4">
-              {[
-                "Pembayaran awal sebesar <strong>Rp 721.500</strong> mencakup bulan ke-1 hingga bulan ke-4 (paket 50 Mbps).",
-                "Mulai bulan ke-5, tagihan kembali ke pembayaran bulanan reguler sebesar <strong>Rp 222.000/bulan</strong> (sudah termasuk PPN 11%).",
-                "Paket ini juga dapat diperpanjang dengan metode bayar <strong>4 bulan sekaligus</strong> untuk mendapatkan efisiensi biaya yang lebih baik.",
-                "Promo berlaku untuk pelanggan baru XL Satu FWA di area yang tercakup jaringan XL.",
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-slate-600 leading-relaxed">
-                  <span className="w-5 h-5 rounded-full bg-blue-50 border border-blue-200 text-[#0057b8] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    {i + 1}
-                  </span>
-                  <span dangerouslySetInnerHTML={{ __html: item }} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <SNKAccordion />
       </section>
 
       {/* ── CTA Banner ── */}
