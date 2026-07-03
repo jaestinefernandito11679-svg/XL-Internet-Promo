@@ -21,8 +21,17 @@ import xlSatuLogo from "@assets/xl_satu_logo_nobg.png";
 
 const queryClient = new QueryClient();
 
-const WA_URL =
-  "https://wa.me/6283128613838?text=Halo%2C%20saya%20ingin%20berlangganan%20XL%20Satu%20FWA%2050%20Mbps.%20Mohon%20informasinya%20lebih%20lanjut.";
+const WA_BASE = "https://wa.me/6283128613838?text=";
+
+const waLink = (msg: string) => WA_BASE + encodeURIComponent(msg);
+
+/* Pesan berbeda per titik kontak */
+const WA_HEADER   = waLink("Halo admin XL Satu, saya mau tanya-tanya dulu soal internet FWA. Boleh dibantu ya kak? 🙏");
+const WA_HERO     = waLink("Halo kak, saya baru lihat info XL Satu FWA di website. Bisa diceritain lebih lanjut soal paket dan coveragenya di area saya?");
+const WA_SMART    = waLink("Halo admin, saya tertarik sama Paket FWA Smart 50 Mbps nih.\n\nPromo bayar 3 bulan gratis 1 bulan masih berlaku kan? Kalau iya, saya mau langsung daftar sekarang kak. Mohon bantuannya 🙏");
+const WA_FAMILY   = waLink("Halo kak XL Satu, saya mau nanya soal Paket FWA Family 100 Mbps.\n\nApakah promonya masih ada? Bisa minta info lengkap dan cara daftarnya? Makasih kak 🙏");
+const WA_BANNER   = waLink("Halo admin, saya sudah baca info di website dan siap berlangganan XL Satu FWA nih.\n\nBisa tolong dibantu proses pendaftarannya sekarang? Terima kasih kak!");
+const WA_STICKY   = waLink("Halo kak, saya mau tanya info paket internet XL Satu FWA. Boleh dibantu ya? 😊");
 
 function LandingPage() {
   return (
@@ -41,7 +50,7 @@ function LandingPage() {
             <span className="text-xs font-semibold text-slate-400 tracking-widest uppercase border-l border-slate-200 pl-3">FWA Internet</span>
           </div>
           <a
-            href={WA_URL}
+            href={WA_HEADER}
             target="_blank"
             rel="noopener noreferrer"
             data-testid="header-cta-button"
@@ -83,7 +92,7 @@ function LandingPage() {
                 Lihat Paket <ChevronRight className="w-4 h-4" />
               </a>
               <a
-                href={WA_URL}
+                href={WA_HERO}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="hero-whatsapp-button"
@@ -229,13 +238,13 @@ function LandingPage() {
               </ul>
 
               <a
-                href={WA_URL}
+                href={WA_SMART}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="button-paket-smart-cta"
                 className="flex items-center justify-center gap-2 w-full bg-[#0057b8] hover:bg-[#003580] text-white font-bold py-4 rounded-xl text-base transition-colors duration-200 shadow-md"
               >
-                <MessageCircle className="w-5 h-5" /> Pilih Paket Ini
+                <MessageCircle className="w-5 h-5" /> Daftar FWA Smart 50 Mbps
               </a>
             </div>
           </div>
@@ -313,13 +322,13 @@ function LandingPage() {
               </ul>
 
               <a
-                href={WA_URL}
+                href={WA_FAMILY}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="button-paket-family-cta"
                 className="flex items-center justify-center gap-2 w-full bg-slate-700 hover:bg-slate-800 text-white font-bold py-4 rounded-xl text-base transition-colors duration-200 shadow-md"
               >
-                <MessageCircle className="w-5 h-5" /> Pilih Paket Ini
+                <MessageCircle className="w-5 h-5" /> Tanya Paket FWA Family 100 Mbps
               </a>
             </div>
           </div>
@@ -424,14 +433,14 @@ function LandingPage() {
             Hubungi Account Executive resmi kami sekarang dan dapatkan konsultasi gratis serta proses pendaftaran yang cepat.
           </p>
           <a
-            href={WA_URL}
+            href={WA_BANNER}
             target="_blank"
             rel="noopener noreferrer"
             data-testid="button-cta-banner"
             className="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-black px-8 py-4 rounded-2xl text-lg shadow-xl shadow-black/20 transition-all duration-200 hover:-translate-y-0.5"
           >
             <MessageCircle className="w-6 h-6" />
-            Hubungi via WhatsApp Sekarang
+            Saya Siap Berlangganan Sekarang
           </a>
           <p className="text-white/60 text-xs">
             Chat langsung ke nomor: <span className="font-mono font-bold text-white/80">083128613838</span>
@@ -466,14 +475,14 @@ function LandingPage() {
       {/* ── Sticky WhatsApp Button (Mobile) ── */}
       <div className="fixed bottom-0 left-0 right-0 sm:hidden z-50 p-4 bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
         <a
-          href={WA_URL}
+          href={WA_STICKY}
           target="_blank"
           rel="noopener noreferrer"
           data-testid="button-sticky-whatsapp"
           className="flex items-center justify-center gap-2.5 w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-black py-4 rounded-xl text-base shadow-lg transition-colors duration-200"
         >
           <MessageCircle className="w-5 h-5" />
-          Hubungi via WhatsApp
+          Chat Admin XL Satu
         </a>
       </div>
 
