@@ -3,207 +3,494 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Wifi, Zap, Briefcase, Check, ShieldCheck, MessageCircle } from "lucide-react";
-
-import promoImage1 from "@assets/1783058963932_1783059490452.jpg";
-import promoImage2 from "@assets/IMG-20260617-WA0014(2)_1783059490528.jpg";
+import {
+  Wifi,
+  Zap,
+  Briefcase,
+  Check,
+  ShieldCheck,
+  MessageCircle,
+  Home,
+  Building2,
+  Star,
+  Signal,
+  WifiOff,
+  MonitorSmartphone,
+  Users,
+  BadgeDollarSign,
+  ChevronRight,
+} from "lucide-react";
 
 const queryClient = new QueryClient();
 
-function Home() {
-  const whatsappUrl = "https://wa.me/6283128613838?text=Halo%2C%20saya%20ingin%20berlangganan%20XL%20Satu%20FWA%2050%20Mbps.%20Mohon%20informasinya%20lebih%20lanjut.";
+const WA_URL =
+  "https://wa.me/6283128613838?text=Halo%2C%20saya%20ingin%20berlangganan%20XL%20Satu%20FWA%2050%20Mbps.%20Mohon%20informasinya%20lebih%20lanjut.";
 
+function LandingPage() {
   return (
-    <div className="min-h-[100dvh] w-full bg-background text-foreground pb-24 font-sans">
-      {/* Sticky Top Header */}
-      <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-border shadow-sm">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between max-w-3xl">
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-sm">XL</div>
-            <span className="font-bold text-lg text-primary tracking-tight">SATU FWA</span>
+    <div className="min-h-screen w-full bg-[#f5f6f8] text-[#1a2a3a] font-sans">
+
+      {/* ── Announcement Bar ── */}
+      <div className="bg-[#0057b8] text-white text-center text-sm py-2.5 px-4 font-medium tracking-wide">
+        🔥 <span className="font-bold">PROMO TERBATAS:</span> Bayar 3 Bulan, Gratis 1 Bulan — Berlaku untuk pelanggan baru
+      </div>
+
+      {/* ── Header ── */}
+      <header className="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+        <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#0057b8] text-white font-black text-base tracking-tighter select-none">
+              XL
+            </div>
+            <div className="leading-none">
+              <span className="block font-extrabold text-[#0057b8] text-base tracking-tight">satu</span>
+              <span className="block text-[10px] text-slate-400 font-medium tracking-widest uppercase">FWA Internet</span>
+            </div>
           </div>
-          <Badge variant="secondary" className="bg-accent/10 text-accent font-semibold px-3 py-1">
-            5G Ready
-          </Badge>
+          <a
+            href={WA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="header-cta-button"
+            className="hidden sm:flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-bold px-4 py-2 rounded-lg transition-colors duration-200"
+          >
+            <MessageCircle className="w-4 h-4" />
+            Hubungi Kami
+          </a>
         </div>
       </header>
 
-      <main className="container mx-auto px-4 max-w-3xl pt-8 pb-8 flex flex-col gap-8">
-        {/* Hero Section */}
-        <section className="flex flex-col gap-6 text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <div className="space-y-4">
-            <div className="inline-block mx-auto mb-2 animate-bounce">
-              <Badge className="bg-destructive hover:bg-destructive/90 text-white font-bold px-4 py-1.5 text-sm uppercase tracking-wide rounded-full shadow-md" data-testid="promo-badge">
-                🔥 PROMO SPESIAL: Bayar 3 Bulan, Gratis 1 Bulan!
-              </Badge>
-            </div>
-            <h1 className="text-3xl md:text-5xl font-extrabold text-foreground leading-tight tracking-tight">
-              Internet Rumah <span className="text-primary block mt-1">Tanpa Kabel (5G)</span>
+      {/* ── Hero ── */}
+      <section
+        className="relative overflow-hidden bg-gradient-to-br from-[#003580] via-[#0057b8] to-[#0080ff] text-white"
+        style={{ minHeight: "420px" }}
+      >
+        {/* Decorative circles */}
+        <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-white/5 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-60 h-60 rounded-full bg-white/5 pointer-events-none translate-y-1/2 -translate-x-1/4" />
+
+        <div className="relative max-w-6xl mx-auto px-5 py-16 md:py-24 flex flex-col md:flex-row md:items-center gap-10">
+          <div className="flex-1 space-y-6">
+            <span className="inline-flex items-center gap-1.5 bg-white/15 border border-white/20 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-widest">
+              <Signal className="w-3 h-3" /> 5G Ultra FWA
+            </span>
+            <h1 className="text-4xl md:text-5xl font-black leading-tight tracking-tight">
+              Internet Rumah<br />
+              <span className="text-[#7dd3fc]">Tanpa Kabel</span>
             </h1>
-            <p className="text-lg text-muted-foreground font-medium max-w-[280px] md:max-w-md mx-auto">
-              Wifi Rumah Terbaru Yang Selalu Bisa Diandalkan
+            <p className="text-white/80 text-lg font-medium leading-relaxed max-w-md">
+              Wifi Rumah Terbaru yang Selalu Bisa Diandalkan. Teknologi 5G FWA — tanpa instalasi kabel, langsung nyala.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href="#paket"
+                data-testid="hero-lihat-paket-button"
+                className="flex items-center gap-2 bg-white text-[#0057b8] font-bold px-6 py-3 rounded-xl text-base hover:bg-slate-100 transition-colors duration-200 shadow-lg"
+              >
+                Lihat Paket <ChevronRight className="w-4 h-4" />
+              </a>
+              <a
+                href={WA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="hero-whatsapp-button"
+                className="flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-6 py-3 rounded-xl text-base transition-colors duration-200 shadow-lg"
+              >
+                <MessageCircle className="w-5 h-5" /> WhatsApp
+              </a>
+            </div>
+          </div>
+
+          {/* Stats block */}
+          <div className="grid grid-cols-2 gap-4 md:w-72 shrink-0">
+            {[
+              { value: "50 Mbps", label: "Kecepatan FWA Smart" },
+              { value: "100 Mbps", label: "Kecepatan FWA Family" },
+              { value: "Rp 180rb", label: "Mulai per bulan" },
+              { value: "Ultra 5G", label: "Jaringan XL Satu" },
+            ].map(({ value, label }) => (
+              <div
+                key={label}
+                className="bg-white/10 border border-white/20 rounded-2xl p-4 text-center backdrop-blur-sm"
+              >
+                <p className="text-2xl font-black text-white">{value}</p>
+                <p className="text-xs text-white/70 mt-1 font-medium leading-tight">{label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Quick Features Bar ── */}
+      <section className="bg-white border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-5 py-5 grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { icon: <WifiOff className="w-5 h-5" />, label: "Tanpa Kabel", sub: "Instalasi praktis & rapi" },
+            { icon: <Zap className="w-5 h-5" />, label: "Kecepatan Stabil", sub: "Jaringan 5G Ultra Cepat" },
+            { icon: <Home className="w-5 h-5" />, label: "Cocok untuk Rumah", sub: "& Rumah, Kos, Usaha" },
+            { icon: <MonitorSmartphone className="w-5 h-5" />, label: "Instalasi Mudah", sub: "Cepat & tanpa ribet" },
+          ].map(({ icon, label, sub }) => (
+            <div key={label} className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0057b8] flex items-center justify-center shrink-0">
+                {icon}
+              </div>
+              <div>
+                <p className="font-bold text-sm text-[#1a2a3a]">{label}</p>
+                <p className="text-xs text-slate-500">{sub}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Paket Section ── */}
+      <section id="paket" className="max-w-6xl mx-auto px-5 py-16 space-y-10">
+        <div className="text-center space-y-3">
+          <span className="inline-block bg-blue-100 text-[#0057b8] text-xs font-bold uppercase tracking-widest rounded-full px-3 py-1">
+            Paket Promo
+          </span>
+          <h2 className="text-3xl md:text-4xl font-black text-[#1a2a3a]">Pilih Paket XL Satu FWA</h2>
+          <p className="text-slate-500 text-base max-w-lg mx-auto">
+            Paket bundling spesial — <strong className="text-[#0057b8]">Bayar 3 Bulan, Dapat 4 Bulan.</strong> Gratis 1 bulan internet untuk Anda.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+
+          {/* FWA Smart 50 Mbps — Recommended */}
+          <div
+            className="relative bg-white rounded-2xl border-2 border-[#0057b8] shadow-xl overflow-hidden"
+            data-testid="card-paket-smart"
+          >
+            <div className="absolute top-4 right-4 bg-[#0057b8] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+              Terpopuler
+            </div>
+            <div className="bg-gradient-to-r from-[#003580] to-[#0057b8] px-6 pt-8 pb-6 text-white">
+              <p className="text-xs font-bold uppercase tracking-widest text-blue-200 mb-1">FWA Smart</p>
+              <h3 className="text-4xl font-black">50 <span className="text-2xl font-bold">Mbps</span></h3>
+              <p className="text-blue-200 text-sm mt-1">XL Satu FWA Outdoor</p>
+            </div>
+
+            <div className="px-6 py-6 space-y-5">
+              {/* Promo Price Block */}
+              <div className="bg-blue-50 rounded-xl p-4 border border-blue-100">
+                <div className="flex items-center justify-between mb-3">
+                  <p className="text-xs font-bold uppercase tracking-widest text-[#0057b8]">Paket 3 Bulan (Dapat 4 Bulan)</p>
+                </div>
+                <table className="w-full text-sm">
+                  <tbody>
+                    <tr className="border-b border-blue-100">
+                      <td className="py-1.5 text-slate-600">3 Bulan</td>
+                      <td className="py-1.5 text-right font-semibold text-[#1a2a3a]">Rp 650.000</td>
+                    </tr>
+                    <tr className="border-b border-blue-100">
+                      <td className="py-1.5 text-slate-600">PPN 11%</td>
+                      <td className="py-1.5 text-right font-semibold text-[#1a2a3a]">Rp 71.500</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 font-bold text-[#1a2a3a] text-base">Total Bayar</td>
+                      <td className="py-2 text-right font-black text-[#0057b8] text-xl">Rp 721.500</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p className="text-center text-xs text-slate-500 mt-2 bg-white rounded-lg py-1.5 px-3 border border-blue-100">
+                  Setara <strong className="text-[#0057b8]">Rp 180.375 / bulan</strong> (untuk 4 bulan)
+                </p>
+              </div>
+
+              {/* Monthly from month 5 */}
+              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3">Harga Bulanan Ab Bulan ke-5</p>
+                <table className="w-full text-sm">
+                  <tbody>
+                    <tr className="border-b border-slate-100">
+                      <td className="py-1.5 text-slate-600">Bulanan</td>
+                      <td className="py-1.5 text-right font-semibold">Rp 200.000</td>
+                    </tr>
+                    <tr className="border-b border-slate-100">
+                      <td className="py-1.5 text-slate-600">PPN 11%</td>
+                      <td className="py-1.5 text-right font-semibold">Rp 22.000</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 font-bold text-[#1a2a3a]">Total / Bulan</td>
+                      <td className="py-1.5 text-right font-black text-[#1a2a3a]">Rp 222.000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Includes */}
+              <ul className="space-y-2.5">
+                {[
+                  "Gratis Instalasi",
+                  "Gratis 3 Bulan Vidio Lite & Catchplay",
+                  "Jaringan 5G Ultra XL Satu",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2.5 text-sm text-[#1a2a3a]">
+                    <span className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+                      <Check className="w-3.5 h-3.5 text-green-600" strokeWidth={3} />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href={WA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="button-paket-smart-cta"
+                className="flex items-center justify-center gap-2 w-full bg-[#0057b8] hover:bg-[#003580] text-white font-bold py-4 rounded-xl text-base transition-colors duration-200 shadow-md"
+              >
+                <MessageCircle className="w-5 h-5" /> Pilih Paket Ini
+              </a>
+            </div>
+          </div>
+
+          {/* FWA Family 100 Mbps */}
+          <div
+            className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden"
+            data-testid="card-paket-family"
+          >
+            <div className="bg-gradient-to-r from-slate-700 to-slate-800 px-6 pt-8 pb-6 text-white">
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-300 mb-1">FWA Family</p>
+              <h3 className="text-4xl font-black">100 <span className="text-2xl font-bold">Mbps</span></h3>
+              <p className="text-slate-300 text-sm mt-1">XL Satu FWA Outdoor</p>
+            </div>
+
+            <div className="px-6 py-6 space-y-5">
+              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <div className="flex items-center justify-between mb-3">
+                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Paket 3 Bulan (Dapat 4 Bulan)</p>
+                </div>
+                <table className="w-full text-sm">
+                  <tbody>
+                    <tr className="border-b border-slate-100">
+                      <td className="py-1.5 text-slate-600">3 Bulan</td>
+                      <td className="py-1.5 text-right font-semibold">Rp 790.000</td>
+                    </tr>
+                    <tr className="border-b border-slate-100">
+                      <td className="py-1.5 text-slate-600">PPN 11%</td>
+                      <td className="py-1.5 text-right font-semibold">Rp 86.900</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 font-bold text-[#1a2a3a] text-base">Total Bayar</td>
+                      <td className="py-2 text-right font-black text-slate-700 text-xl">Rp 876.900</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p className="text-center text-xs text-slate-500 mt-2 bg-white rounded-lg py-1.5 px-3 border border-slate-100">
+                  Setara <strong>Rp 219.225 / bulan</strong> (untuk 4 bulan)
+                </p>
+              </div>
+
+              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3">Harga Bulanan Ab Bulan ke-5</p>
+                <table className="w-full text-sm">
+                  <tbody>
+                    <tr className="border-b border-slate-100">
+                      <td className="py-1.5 text-slate-600">Bulanan</td>
+                      <td className="py-1.5 text-right font-semibold">Rp 210.000</td>
+                    </tr>
+                    <tr className="border-b border-slate-100">
+                      <td className="py-1.5 text-slate-600">PPN 11%</td>
+                      <td className="py-1.5 text-right font-semibold">Rp 23.100</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 font-bold text-[#1a2a3a]">Total / Bulan</td>
+                      <td className="py-1.5 text-right font-black text-[#1a2a3a]">Rp 233.100</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <ul className="space-y-2.5">
+                {[
+                  "Gratis Instalasi",
+                  "Gratis 3 Bulan Vidio Lite & Catchplay",
+                  "Jaringan 5G Ultra XL Satu",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2.5 text-sm text-[#1a2a3a]">
+                    <span className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+                      <Check className="w-3.5 h-3.5 text-green-600" strokeWidth={3} />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href={WA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="button-paket-family-cta"
+                className="flex items-center justify-center gap-2 w-full bg-slate-700 hover:bg-slate-800 text-white font-bold py-4 rounded-xl text-base transition-colors duration-200 shadow-md"
+              >
+                <MessageCircle className="w-5 h-5" /> Pilih Paket Ini
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Keunggulan ── */}
+      <section className="bg-white border-y border-slate-200 py-16">
+        <div className="max-w-6xl mx-auto px-5 space-y-10">
+          <div className="text-center space-y-3">
+            <span className="inline-block bg-blue-100 text-[#0057b8] text-xs font-bold uppercase tracking-widest rounded-full px-3 py-1">
+              Keunggulan
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-[#1a2a3a]">Keuntungan XL Satu FWA 5G</h2>
+            <p className="text-slate-500 max-w-lg mx-auto text-base">
+              Semua yang Anda butuhkan untuk internet rumah yang andal, tanpa kerumitan kabel.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-            <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-white aspect-[4/5] sm:aspect-square relative group">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <img 
-                src={promoImage1} 
-                alt="Promo XL Satu FWA 1" 
-                className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-            <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-white aspect-[4/5] sm:aspect-square relative group hidden sm:block">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <img 
-                src={promoImage2} 
-                alt="Promo XL Satu FWA 2" 
-                className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-          </div>
-          
-          {/* Mobile only visible second image if needed, but per design maybe just grid-1 mobile is better, or both stacked. Let's stack both on mobile */}
-          <div className="rounded-2xl overflow-hidden shadow-lg border border-border bg-white aspect-[4/5] sm:aspect-square relative group sm:hidden">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <img 
-                src={promoImage2} 
-                alt="Promo XL Satu FWA 2" 
-                className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
-              />
-          </div>
-        </section>
-
-        {/* Package Card */}
-        <section className="animate-in fade-in slide-in-from-bottom-8 duration-700 delay-150 fill-mode-both">
-          <Card className="border-2 border-primary/20 shadow-xl relative overflow-hidden bg-white">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10" />
-            <div className="absolute bottom-0 left-0 w-24 h-24 bg-accent/5 rounded-tr-full -z-10" />
-            
-            <CardHeader className="text-center pb-4 border-b border-border/50 bg-primary/5">
-              <CardTitle className="text-2xl font-bold text-primary">FWA Smart 50 Mbps</CardTitle>
-              <CardDescription className="text-base font-medium text-foreground/80 mt-1">Paket 4 Bulan Pertama</CardDescription>
-            </CardHeader>
-            <CardContent className="pt-6 space-y-6">
-              <div className="text-center space-y-2">
-                <p className="text-sm text-muted-foreground uppercase tracking-wider font-semibold">Total Pembayaran Awal</p>
-                <div className="flex items-start justify-center">
-                  <span className="text-xl font-bold text-foreground mt-1 mr-1">Rp</span>
-                  <span className="text-5xl font-black text-foreground tracking-tighter">721.500</span>
-                </div>
-                <div className="inline-block bg-accent/10 px-4 py-1.5 rounded-full mt-2">
-                  <p className="text-sm font-semibold text-accent">
-                    Setara dengan Rp 180.375 / bulan
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-slate-50 rounded-xl p-4 space-y-3 border border-border/50">
-                <div className="flex items-center gap-3">
-                  <div className="bg-primary/10 p-1.5 rounded-full">
-                    <Check className="w-5 h-5 text-primary" strokeWidth={3} />
-                  </div>
-                  <span className="font-medium text-foreground">Gratis Instalasi</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="bg-primary/10 p-1.5 rounded-full">
-                    <Check className="w-5 h-5 text-primary" strokeWidth={3} />
-                  </div>
-                  <span className="font-medium text-foreground">Gratis 3 Bulan Vidio Lite & Catchplay</span>
-                </div>
-              </div>
-              
-              <Button 
-                className="w-full text-lg h-14 font-bold bg-accent hover:bg-accent/90 text-white shadow-lg shadow-accent/20 rounded-xl hover:scale-[1.02] transition-transform"
-                onClick={() => window.open(whatsappUrl, '_blank')}
-                data-testid="button-package-cta"
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
+            {[
+              {
+                icon: <WifiOff className="w-7 h-7" />,
+                title: "Tanpa Instalasi Kabel",
+                desc: "Instalasi praktis dan rapi. Tidak perlu bobok dinding atau tarik kabel panjang.",
+              },
+              {
+                icon: <Zap className="w-7 h-7" />,
+                title: "Kecepatan hingga 100 Mbps",
+                desc: "Nikmati internet cepat hingga 100 Mbps untuk semua aktivitas digital Anda.",
+              },
+              {
+                icon: <MonitorSmartphone className="w-7 h-7" />,
+                title: "Stabil untuk Streaming & WFH",
+                desc: "Stabil untuk streaming 4K, gaming online, dan video conference tanpa gangguan.",
+              },
+              {
+                icon: <Users className="w-7 h-7" />,
+                title: "Cocok untuk Semua Kebutuhan",
+                desc: "Ideal untuk rumah, kantor, kos-kosan, hingga UMKM dan usaha kecil.",
+              },
+              {
+                icon: <BadgeDollarSign className="w-7 h-7" />,
+                title: "Harga Hemat & Fleksibel",
+                desc: "Paket terjangkau dengan opsi perpanjangan 4 bulan sekaligus yang lebih hemat.",
+              },
+              {
+                icon: <Signal className="w-7 h-7" />,
+                title: "Jaringan 5G Ultra XL",
+                desc: "Didukung jaringan 5G Ultra Cepat XL Satu yang luas dan terus berkembang.",
+              },
+            ].map(({ icon, title, desc }) => (
+              <div
+                key={title}
+                className="group bg-[#f5f6f8] hover:bg-white border border-transparent hover:border-blue-100 hover:shadow-md rounded-2xl p-6 transition-all duration-200"
               >
-                Pesan Sekarang
-              </Button>
-            </CardContent>
-          </Card>
-        </section>
-
-        {/* Keunggulan */}
-        <section className="space-y-6 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300 fill-mode-both">
-          <h2 className="text-2xl font-bold text-center text-foreground">Keunggulan XL Satu FWA</h2>
-          <div className="grid gap-4">
-            <Card className="border border-border/50 hover:border-primary/30 transition-colors shadow-sm bg-white">
-              <CardContent className="p-5 flex items-start gap-4">
-                <div className="bg-blue-50 p-3 rounded-xl shrink-0 text-primary">
-                  <Wifi className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-xl bg-blue-100 text-[#0057b8] flex items-center justify-center mb-4 group-hover:bg-[#0057b8] group-hover:text-white transition-colors duration-200">
+                  {icon}
                 </div>
-                <div>
-                  <h3 className="font-bold text-foreground text-lg mb-1">Tanpa Kabel</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">Instalasi praktis tanpa ribet. Langsung nyala tanpa tunggu tarik kabel.</p>
-                </div>
-              </CardContent>
-            </Card>
-            
-            <Card className="border border-border/50 hover:border-primary/30 transition-colors shadow-sm bg-white">
-              <CardContent className="p-5 flex items-start gap-4">
-                <div className="bg-blue-50 p-3 rounded-xl shrink-0 text-primary">
-                  <Zap className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-foreground text-lg mb-1">Kecepatan Stabil</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">Cocok untuk streaming HD & gaming tanpa lag. Main dan nonton puas.</p>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border border-border/50 hover:border-primary/30 transition-colors shadow-sm bg-white">
-              <CardContent className="p-5 flex items-start gap-4">
-                <div className="bg-blue-50 p-3 rounded-xl shrink-0 text-primary">
-                  <Briefcase className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-foreground text-lg mb-1">Cocok untuk WFH</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">Koneksi andalan kerja dari rumah. Meeting Zoom lancar tanpa putus.</p>
-                </div>
-              </CardContent>
-            </Card>
+                <h3 className="font-bold text-[#1a2a3a] text-base mb-2">{title}</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">{desc}</p>
+              </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Syarat & Ketentuan */}
-        <section className="bg-slate-100 rounded-2xl p-6 border border-border animate-in fade-in slide-in-from-bottom-8 duration-700 delay-500 fill-mode-both">
-          <h2 className="text-lg font-bold text-foreground mb-4">Syarat & Ketentuan</h2>
-          <ul className="space-y-3 text-sm text-muted-foreground list-disc pl-5 marker:text-primary">
-            <li>Pembayaran awal Rp 721.500 mencakup bulan ke-1 hingga bulan ke-4.</li>
-            <li>Mulai bulan ke-5, tagihan akan kembali ke pembayaran bulanan reguler sebesar Rp 222.000/bulan (sudah termasuk PPN 11%).</li>
-            <li>Paket ini juga bisa diperpanjang dengan metode bayar 4 bulan sekaligus.</li>
-          </ul>
-        </section>
-
-        {/* Trust Section */}
-        <section className="text-center space-y-3 py-6 animate-in fade-in duration-1000 delay-700 fill-mode-both">
-          <div className="flex justify-center text-primary/80">
-            <ShieldCheck className="w-8 h-8" />
+      {/* ── Syarat & Ketentuan ── */}
+      <section className="max-w-6xl mx-auto px-5 py-14">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="border-b border-slate-100 px-6 py-5 flex items-center gap-3">
+            <ShieldCheck className="w-5 h-5 text-[#0057b8]" />
+            <h2 className="font-bold text-[#1a2a3a] text-lg">Syarat & Ketentuan Promo</h2>
           </div>
-          <p className="text-sm font-medium text-muted-foreground max-w-[280px] mx-auto">
-            Website ini dikelola oleh Account Executive resmi XL Satu
+          <div className="px-6 py-6">
+            <ul className="space-y-4">
+              {[
+                "Pembayaran awal sebesar <strong>Rp 721.500</strong> mencakup bulan ke-1 hingga bulan ke-4 (paket 50 Mbps).",
+                "Mulai bulan ke-5, tagihan kembali ke pembayaran bulanan reguler sebesar <strong>Rp 222.000/bulan</strong> (sudah termasuk PPN 11%).",
+                "Paket ini juga dapat diperpanjang dengan metode bayar <strong>4 bulan sekaligus</strong> untuk mendapatkan efisiensi biaya yang lebih baik.",
+                "Promo berlaku untuk pelanggan baru XL Satu FWA di area yang tercakup jaringan XL.",
+              ].map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-sm text-slate-600 leading-relaxed">
+                  <span className="w-5 h-5 rounded-full bg-blue-50 border border-blue-200 text-[#0057b8] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    {i + 1}
+                  </span>
+                  <span dangerouslySetInnerHTML={{ __html: item }} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA Banner ── */}
+      <section className="bg-gradient-to-r from-[#003580] via-[#0057b8] to-[#0080ff] py-14 px-5">
+        <div className="max-w-2xl mx-auto text-center space-y-6 text-white">
+          <h2 className="text-3xl md:text-4xl font-black leading-tight">
+            Siap Berlangganan<br /> XL Satu FWA?
+          </h2>
+          <p className="text-white/80 text-base">
+            Hubungi Account Executive resmi kami sekarang dan dapatkan konsultasi gratis serta proses pendaftaran yang cepat.
           </p>
-        </section>
-      </main>
-
-      {/* Sticky CTA Footer for Mobile & Desktop */}
-      <div className="fixed bottom-0 left-0 right-0 p-4 bg-white/90 backdrop-blur-lg border-t border-border shadow-[0_-10px_20px_-10px_rgba(0,0,0,0.1)] z-50">
-        <div className="container mx-auto max-w-3xl flex justify-center">
-          <Button 
-            className="w-full sm:w-[80%] h-14 rounded-2xl text-lg font-bold bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl shadow-[#25D366]/20 flex items-center justify-center gap-2 hover:-translate-y-1 transition-all duration-300"
-            onClick={() => window.open(whatsappUrl, '_blank')}
-            data-testid="button-sticky-whatsapp-cta"
+          <a
+            href={WA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="button-cta-banner"
+            className="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-black px-8 py-4 rounded-2xl text-lg shadow-xl shadow-black/20 transition-all duration-200 hover:-translate-y-0.5"
           >
             <MessageCircle className="w-6 h-6" />
-            <span>💬 Hubungi Kami via WhatsApp</span>
-          </Button>
+            Hubungi via WhatsApp Sekarang
+          </a>
+          <p className="text-white/60 text-xs">
+            Chat langsung ke nomor: <span className="font-mono font-bold text-white/80">083128613838</span>
+          </p>
         </div>
+      </section>
+
+      {/* ── Trust & Footer ── */}
+      <footer className="bg-[#1a2a3a] text-white">
+        <div className="max-w-6xl mx-auto px-5 py-10">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#0057b8] text-white font-black text-lg select-none">
+                XL
+              </div>
+              <div>
+                <p className="font-extrabold text-white tracking-tight">XL Satu FWA</p>
+                <p className="text-xs text-slate-400">Internet Rumah Ultra 5G</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 bg-white/10 border border-white/10 rounded-xl px-4 py-3">
+              <ShieldCheck className="w-5 h-5 text-blue-300 shrink-0" />
+              <p className="text-sm text-slate-300">
+                Website ini dikelola oleh <strong className="text-white">Account Executive resmi XL Satu</strong>
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>© 2025 XL Satu FWA. Hak Cipta Dilindungi.</p>
+            <p>Produk resmi PT XL Axiata Tbk</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* ── Sticky WhatsApp Button (Mobile) ── */}
+      <div className="fixed bottom-0 left-0 right-0 sm:hidden z-50 p-4 bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+        <a
+          href={WA_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="button-sticky-whatsapp"
+          className="flex items-center justify-center gap-2.5 w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-black py-4 rounded-xl text-base shadow-lg transition-colors duration-200"
+        >
+          <MessageCircle className="w-5 h-5" />
+          Hubungi via WhatsApp
+        </a>
       </div>
+
+      {/* Spacer for mobile sticky bar */}
+      <div className="h-20 sm:hidden" />
     </div>
   );
 }
@@ -211,7 +498,7 @@ function Home() {
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={LandingPage} />
       <Route component={NotFound} />
     </Switch>
   );
