@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -14,7 +15,9 @@ import {
   Users,
   BadgeDollarSign,
   ChevronRight,
+  ChevronDown,
   Home,
+  ExternalLink,
 } from "lucide-react";
 
 import xlSatuLogo from "@assets/xl_satu_logo_nobg.png";
@@ -32,6 +35,239 @@ const WA_SMART    = waLink("Halo admin, saya tertarik sama Paket FWA Smart 50 Mb
 const WA_FAMILY   = waLink("Halo kak XL Satu, saya mau nanya soal Paket FWA Family 100 Mbps.\n\nApakah promonya masih ada? Bisa minta info lengkap dan cara daftarnya? Makasih kak 🙏");
 const WA_BANNER   = waLink("Halo admin, saya sudah baca info di website dan siap berlangganan XL Satu FWA nih.\n\nBisa tolong dibantu proses pendaftarannya sekarang? Terima kasih kak!");
 const WA_STICKY   = waLink("Halo kak, saya mau tanya info paket internet XL Satu FWA. Boleh dibantu ya? 😊");
+
+/* ── Accordion helper ── */
+function PacketCards() {
+  const [openSmart, setOpenSmart] = useState(false);
+  const [openFamily, setOpenFamily] = useState(false);
+
+  return (
+    <div className="grid md:grid-cols-2 gap-6">
+
+      {/* FWA Smart 50 Mbps */}
+      <div
+        className="relative bg-white rounded-2xl border-2 border-[#0057b8] shadow-xl overflow-hidden"
+        data-testid="card-paket-smart"
+      >
+        <div className="absolute top-4 right-4 bg-[#0057b8] text-white text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-widest z-10">
+          Terpopuler
+        </div>
+
+        {/* Always-visible header — click to toggle */}
+        <button
+          type="button"
+          onClick={() => setOpenSmart((p) => !p)}
+          className="w-full text-left bg-gradient-to-r from-[#003580] to-[#0057b8] px-6 pt-8 pb-5 text-white focus:outline-none group"
+          data-testid="toggle-paket-smart"
+          aria-expanded={openSmart}
+        >
+          <p className="text-xs font-bold uppercase tracking-widest text-blue-200 mb-1">FWA Smart</p>
+          <h3 className="text-4xl font-black">50 <span className="text-2xl font-bold">Mbps</span></h3>
+          <p className="text-blue-200 text-sm mt-1">XL Satu FWA Outdoor</p>
+
+          {/* Price summary — selalu kelihatan */}
+          <div className="mt-5 flex items-end justify-between">
+            <div>
+              <p className="text-blue-200 text-xs mb-0.5">Total 4 bulan pertama</p>
+              <p className="text-3xl font-black tracking-tight">Rp 721.500</p>
+              <p className="text-blue-200 text-xs mt-0.5">≈ Rp 180.375 / bulan</p>
+            </div>
+            <div className="flex items-center gap-1.5 text-blue-200 text-sm font-semibold pr-1 group-hover:text-white transition-colors">
+              <span>{openSmart ? "Tutup" : "Lihat Detail"}</span>
+              <ChevronDown
+                className="w-4 h-4 transition-transform duration-300"
+                style={{ transform: openSmart ? "rotate(180deg)" : "rotate(0deg)" }}
+              />
+            </div>
+          </div>
+        </button>
+
+        {/* Collapsible body */}
+        <div
+          className="overflow-hidden transition-all duration-500 ease-in-out"
+          style={{ maxHeight: openSmart ? "700px" : "0px" }}
+        >
+          <div className="px-6 py-6 space-y-5">
+            {/* Promo price breakdown */}
+            <div className="bg-blue-50 rounded-xl p-4 border border-blue-100">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0057b8] mb-3">
+                Rincian Paket 3 Bulan (Dapat 4 Bulan)
+              </p>
+              <table className="w-full text-sm">
+                <tbody>
+                  <tr className="border-b border-blue-100">
+                    <td className="py-1.5 text-slate-600">3 Bulan</td>
+                    <td className="py-1.5 text-right font-semibold text-[#1a2a3a]">Rp 650.000</td>
+                  </tr>
+                  <tr className="border-b border-blue-100">
+                    <td className="py-1.5 text-slate-600">PPN 11%</td>
+                    <td className="py-1.5 text-right font-semibold text-[#1a2a3a]">Rp 71.500</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 font-bold text-[#1a2a3a]">Total Bayar</td>
+                    <td className="py-2 text-right font-black text-[#0057b8] text-xl">Rp 721.500</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Monthly from month 5 */}
+            <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3">
+                Tagihan Mulai Bulan ke-5
+              </p>
+              <table className="w-full text-sm">
+                <tbody>
+                  <tr className="border-b border-slate-100">
+                    <td className="py-1.5 text-slate-600">Bulanan</td>
+                    <td className="py-1.5 text-right font-semibold">Rp 200.000</td>
+                  </tr>
+                  <tr className="border-b border-slate-100">
+                    <td className="py-1.5 text-slate-600">PPN 11%</td>
+                    <td className="py-1.5 text-right font-semibold">Rp 22.000</td>
+                  </tr>
+                  <tr>
+                    <td className="py-1.5 font-bold text-[#1a2a3a]">Total / Bulan</td>
+                    <td className="py-1.5 text-right font-black text-[#1a2a3a]">Rp 222.000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Includes */}
+            <ul className="space-y-2.5">
+              {["Gratis Instalasi", "Gratis 3 Bulan Vidio Lite & Catchplay", "Jaringan 5G Ultra XL Satu"].map((item) => (
+                <li key={item} className="flex items-center gap-2.5 text-sm text-[#1a2a3a]">
+                  <span className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+                    <Check className="w-3.5 h-3.5 text-green-600" strokeWidth={3} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={WA_SMART}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="button-paket-smart-cta"
+              className="flex items-center justify-center gap-2 w-full bg-[#0057b8] hover:bg-[#003580] text-white font-bold py-4 rounded-xl text-base transition-colors duration-200 shadow-md"
+            >
+              <MessageCircle className="w-5 h-5" /> Daftar FWA Smart 50 Mbps
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* FWA Family 100 Mbps */}
+      <div
+        className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden"
+        data-testid="card-paket-family"
+      >
+        {/* Always-visible header */}
+        <button
+          type="button"
+          onClick={() => setOpenFamily((p) => !p)}
+          className="w-full text-left bg-gradient-to-r from-slate-700 to-slate-800 px-6 pt-8 pb-5 text-white focus:outline-none group"
+          data-testid="toggle-paket-family"
+          aria-expanded={openFamily}
+        >
+          <p className="text-xs font-bold uppercase tracking-widest text-slate-300 mb-1">FWA Family</p>
+          <h3 className="text-4xl font-black">100 <span className="text-2xl font-bold">Mbps</span></h3>
+          <p className="text-slate-300 text-sm mt-1">XL Satu FWA Outdoor</p>
+
+          <div className="mt-5 flex items-end justify-between">
+            <div>
+              <p className="text-slate-300 text-xs mb-0.5">Total 4 bulan pertama</p>
+              <p className="text-3xl font-black tracking-tight">Rp 876.900</p>
+              <p className="text-slate-300 text-xs mt-0.5">≈ Rp 219.225 / bulan</p>
+            </div>
+            <div className="flex items-center gap-1.5 text-slate-300 text-sm font-semibold pr-1 group-hover:text-white transition-colors">
+              <span>{openFamily ? "Tutup" : "Lihat Detail"}</span>
+              <ChevronDown
+                className="w-4 h-4 transition-transform duration-300"
+                style={{ transform: openFamily ? "rotate(180deg)" : "rotate(0deg)" }}
+              />
+            </div>
+          </div>
+        </button>
+
+        {/* Collapsible body */}
+        <div
+          className="overflow-hidden transition-all duration-500 ease-in-out"
+          style={{ maxHeight: openFamily ? "700px" : "0px" }}
+        >
+          <div className="px-6 py-6 space-y-5">
+            <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3">
+                Rincian Paket 3 Bulan (Dapat 4 Bulan)
+              </p>
+              <table className="w-full text-sm">
+                <tbody>
+                  <tr className="border-b border-slate-100">
+                    <td className="py-1.5 text-slate-600">3 Bulan</td>
+                    <td className="py-1.5 text-right font-semibold">Rp 790.000</td>
+                  </tr>
+                  <tr className="border-b border-slate-100">
+                    <td className="py-1.5 text-slate-600">PPN 11%</td>
+                    <td className="py-1.5 text-right font-semibold">Rp 86.900</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 font-bold text-[#1a2a3a]">Total Bayar</td>
+                    <td className="py-2 text-right font-black text-slate-700 text-xl">Rp 876.900</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3">
+                Tagihan Mulai Bulan ke-5
+              </p>
+              <table className="w-full text-sm">
+                <tbody>
+                  <tr className="border-b border-slate-100">
+                    <td className="py-1.5 text-slate-600">Bulanan</td>
+                    <td className="py-1.5 text-right font-semibold">Rp 210.000</td>
+                  </tr>
+                  <tr className="border-b border-slate-100">
+                    <td className="py-1.5 text-slate-600">PPN 11%</td>
+                    <td className="py-1.5 text-right font-semibold">Rp 23.100</td>
+                  </tr>
+                  <tr>
+                    <td className="py-1.5 font-bold text-[#1a2a3a]">Total / Bulan</td>
+                    <td className="py-1.5 text-right font-black text-[#1a2a3a]">Rp 233.100</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ul className="space-y-2.5">
+              {["Gratis Instalasi", "Gratis 3 Bulan Vidio Lite & Catchplay", "Jaringan 5G Ultra XL Satu"].map((item) => (
+                <li key={item} className="flex items-center gap-2.5 text-sm text-[#1a2a3a]">
+                  <span className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+                    <Check className="w-3.5 h-3.5 text-green-600" strokeWidth={3} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={WA_FAMILY}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="button-paket-family-cta"
+              className="flex items-center justify-center gap-2 w-full bg-slate-700 hover:bg-slate-800 text-white font-bold py-4 rounded-xl text-base transition-colors duration-200 shadow-md"
+            >
+              <MessageCircle className="w-5 h-5" /> Tanya Paket FWA Family 100 Mbps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function LandingPage() {
   return (
@@ -157,182 +393,7 @@ function LandingPage() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-
-          {/* FWA Smart 50 Mbps — Recommended */}
-          <div
-            className="relative bg-white rounded-2xl border-2 border-[#0057b8] shadow-xl overflow-hidden"
-            data-testid="card-paket-smart"
-          >
-            <div className="absolute top-4 right-4 bg-[#0057b8] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
-              Terpopuler
-            </div>
-            <div className="bg-gradient-to-r from-[#003580] to-[#0057b8] px-6 pt-8 pb-6 text-white">
-              <p className="text-xs font-bold uppercase tracking-widest text-blue-200 mb-1">FWA Smart</p>
-              <h3 className="text-4xl font-black">50 <span className="text-2xl font-bold">Mbps</span></h3>
-              <p className="text-blue-200 text-sm mt-1">XL Satu FWA Outdoor</p>
-            </div>
-
-            <div className="px-6 py-6 space-y-5">
-              {/* Promo Price Block */}
-              <div className="bg-blue-50 rounded-xl p-4 border border-blue-100">
-                <div className="flex items-center justify-between mb-3">
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#0057b8]">Paket 3 Bulan (Dapat 4 Bulan)</p>
-                </div>
-                <table className="w-full text-sm">
-                  <tbody>
-                    <tr className="border-b border-blue-100">
-                      <td className="py-1.5 text-slate-600">3 Bulan</td>
-                      <td className="py-1.5 text-right font-semibold text-[#1a2a3a]">Rp 650.000</td>
-                    </tr>
-                    <tr className="border-b border-blue-100">
-                      <td className="py-1.5 text-slate-600">PPN 11%</td>
-                      <td className="py-1.5 text-right font-semibold text-[#1a2a3a]">Rp 71.500</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 font-bold text-[#1a2a3a] text-base">Total Bayar</td>
-                      <td className="py-2 text-right font-black text-[#0057b8] text-xl">Rp 721.500</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <p className="text-center text-xs text-slate-500 mt-2 bg-white rounded-lg py-1.5 px-3 border border-blue-100">
-                  Setara <strong className="text-[#0057b8]">Rp 180.375 / bulan</strong> (untuk 4 bulan)
-                </p>
-              </div>
-
-              {/* Monthly from month 5 */}
-              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
-                <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3">Harga Bulanan Ab Bulan ke-5</p>
-                <table className="w-full text-sm">
-                  <tbody>
-                    <tr className="border-b border-slate-100">
-                      <td className="py-1.5 text-slate-600">Bulanan</td>
-                      <td className="py-1.5 text-right font-semibold">Rp 200.000</td>
-                    </tr>
-                    <tr className="border-b border-slate-100">
-                      <td className="py-1.5 text-slate-600">PPN 11%</td>
-                      <td className="py-1.5 text-right font-semibold">Rp 22.000</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1.5 font-bold text-[#1a2a3a]">Total / Bulan</td>
-                      <td className="py-1.5 text-right font-black text-[#1a2a3a]">Rp 222.000</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              {/* Includes */}
-              <ul className="space-y-2.5">
-                {[
-                  "Gratis Instalasi",
-                  "Gratis 3 Bulan Vidio Lite & Catchplay",
-                  "Jaringan 5G Ultra XL Satu",
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-sm text-[#1a2a3a]">
-                    <span className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center shrink-0">
-                      <Check className="w-3.5 h-3.5 text-green-600" strokeWidth={3} />
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href={WA_SMART}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="button-paket-smart-cta"
-                className="flex items-center justify-center gap-2 w-full bg-[#0057b8] hover:bg-[#003580] text-white font-bold py-4 rounded-xl text-base transition-colors duration-200 shadow-md"
-              >
-                <MessageCircle className="w-5 h-5" /> Daftar FWA Smart 50 Mbps
-              </a>
-            </div>
-          </div>
-
-          {/* FWA Family 100 Mbps */}
-          <div
-            className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden"
-            data-testid="card-paket-family"
-          >
-            <div className="bg-gradient-to-r from-slate-700 to-slate-800 px-6 pt-8 pb-6 text-white">
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-300 mb-1">FWA Family</p>
-              <h3 className="text-4xl font-black">100 <span className="text-2xl font-bold">Mbps</span></h3>
-              <p className="text-slate-300 text-sm mt-1">XL Satu FWA Outdoor</p>
-            </div>
-
-            <div className="px-6 py-6 space-y-5">
-              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
-                <div className="flex items-center justify-between mb-3">
-                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Paket 3 Bulan (Dapat 4 Bulan)</p>
-                </div>
-                <table className="w-full text-sm">
-                  <tbody>
-                    <tr className="border-b border-slate-100">
-                      <td className="py-1.5 text-slate-600">3 Bulan</td>
-                      <td className="py-1.5 text-right font-semibold">Rp 790.000</td>
-                    </tr>
-                    <tr className="border-b border-slate-100">
-                      <td className="py-1.5 text-slate-600">PPN 11%</td>
-                      <td className="py-1.5 text-right font-semibold">Rp 86.900</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 font-bold text-[#1a2a3a] text-base">Total Bayar</td>
-                      <td className="py-2 text-right font-black text-slate-700 text-xl">Rp 876.900</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <p className="text-center text-xs text-slate-500 mt-2 bg-white rounded-lg py-1.5 px-3 border border-slate-100">
-                  Setara <strong>Rp 219.225 / bulan</strong> (untuk 4 bulan)
-                </p>
-              </div>
-
-              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
-                <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3">Harga Bulanan Ab Bulan ke-5</p>
-                <table className="w-full text-sm">
-                  <tbody>
-                    <tr className="border-b border-slate-100">
-                      <td className="py-1.5 text-slate-600">Bulanan</td>
-                      <td className="py-1.5 text-right font-semibold">Rp 210.000</td>
-                    </tr>
-                    <tr className="border-b border-slate-100">
-                      <td className="py-1.5 text-slate-600">PPN 11%</td>
-                      <td className="py-1.5 text-right font-semibold">Rp 23.100</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1.5 font-bold text-[#1a2a3a]">Total / Bulan</td>
-                      <td className="py-1.5 text-right font-black text-[#1a2a3a]">Rp 233.100</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <ul className="space-y-2.5">
-                {[
-                  "Gratis Instalasi",
-                  "Gratis 3 Bulan Vidio Lite & Catchplay",
-                  "Jaringan 5G Ultra XL Satu",
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-sm text-[#1a2a3a]">
-                    <span className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center shrink-0">
-                      <Check className="w-3.5 h-3.5 text-green-600" strokeWidth={3} />
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href={WA_FAMILY}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="button-paket-family-cta"
-                className="flex items-center justify-center gap-2 w-full bg-slate-700 hover:bg-slate-800 text-white font-bold py-4 rounded-xl text-base transition-colors duration-200 shadow-md"
-              >
-                <MessageCircle className="w-5 h-5" /> Tanya Paket FWA Family 100 Mbps
-              </a>
-            </div>
-          </div>
-        </div>
+        <PacketCards />
       </section>
 
       {/* ── Keunggulan ── */}
@@ -465,9 +526,23 @@ function LandingPage() {
             </div>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <p>© 2025 XL Satu FWA. Hak Cipta Dilindungi.</p>
-            <p>Produk resmi PT XL Axiata Tbk</p>
+          <div className="mt-8 pt-6 border-t border-white/10 space-y-4">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p className="text-xs text-slate-500">© 2025 XL Satu FWA. Hak Cipta Dilindungi.</p>
+              <p className="text-xs text-slate-500">Produk resmi PT XL Axiata Tbk</p>
+            </div>
+            <div className="flex items-center justify-center">
+              <a
+                href="https://www.xlsmart.co.id/id"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="link-xlsmart-website"
+                className="inline-flex items-center gap-2 text-blue-300 hover:text-white text-sm font-medium transition-colors duration-200 border-b border-blue-300/30 hover:border-white/50 pb-0.5"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                Informasi lebih lanjut tentang XL: www.xlsmart.co.id
+              </a>
+            </div>
           </div>
         </div>
       </footer>
