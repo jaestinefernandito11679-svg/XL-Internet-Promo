@@ -4,22 +4,20 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import {
-  Wifi,
   Zap,
-  Briefcase,
   Check,
   ShieldCheck,
   MessageCircle,
-  Home,
-  Building2,
-  Star,
   Signal,
   WifiOff,
   MonitorSmartphone,
   Users,
   BadgeDollarSign,
   ChevronRight,
+  Home,
 } from "lucide-react";
+
+import xlSatuLogo from "@assets/xl_satu_logo_nobg.png";
 
 const queryClient = new QueryClient();
 
@@ -38,14 +36,9 @@ function LandingPage() {
       {/* ── Header ── */}
       <header className="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#0057b8] text-white font-black text-base tracking-tighter select-none">
-              XL
-            </div>
-            <div className="leading-none">
-              <span className="block font-extrabold text-[#0057b8] text-base tracking-tight">satu</span>
-              <span className="block text-[10px] text-slate-400 font-medium tracking-widest uppercase">FWA Internet</span>
-            </div>
+          <div className="flex items-center gap-3">
+            <img src={xlSatuLogo} alt="XL Satu" className="h-8 w-auto" data-testid="img-header-logo" />
+            <span className="text-xs font-semibold text-slate-400 tracking-widest uppercase border-l border-slate-200 pl-3">FWA Internet</span>
           </div>
           <a
             href={WA_URL}
@@ -451,13 +444,8 @@ function LandingPage() {
         <div className="max-w-6xl mx-auto px-5 py-10">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#0057b8] text-white font-black text-lg select-none">
-                XL
-              </div>
-              <div>
-                <p className="font-extrabold text-white tracking-tight">XL Satu FWA</p>
-                <p className="text-xs text-slate-400">Internet Rumah Ultra 5G</p>
-              </div>
+              <img src={xlSatuLogo} alt="XL Satu" className="h-7 w-auto brightness-0 invert" data-testid="img-footer-logo" />
+              <span className="text-xs font-semibold text-slate-400 tracking-widest uppercase border-l border-white/20 pl-3">FWA Internet</span>
             </div>
 
             <div className="flex items-center gap-2 bg-white/10 border border-white/10 rounded-xl px-4 py-3">
